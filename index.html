@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Galerie de Produits</title>
+<style>
+:root {
+    --bg-color: #f0f0f0;
+    --text-color: #111;
+    --card-bg: #fff;
+    --card-hover: #eaeaea;
+    --button-bg: #007bff;
+    --button-hover: #0056b3;
+    --button-text: #fff;
+}
+
+[data-theme="dark"] {
+    --bg-color: #121212;
+    --text-color: #eee;
+    --card-bg: #1e1e1e;
+    --card-hover: #2a2a2a;
+    --button-bg: #1a73e8;
+    --button-hover: #135abe;
+    --button-text: #fff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    transition: background-color 0.5s, color 0.5s;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    flex-direction: column;
+    padding: 20px;
+}
+
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    font-weight: bold;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.2);
+    transition: background-color 0.3s, color 0.3s, transform 0.2s;
+    z-index: 1000;
+}
+
+.theme-toggle:hover {
+    transform: scale(1.05);
+}
+
+.gallery {
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+    gap: 40px; /* marge entre les cartes */
+    flex-wrap: wrap;
+    width: 100%;
+    max-width: 1400px;
+    padding: 20px; /* marge autour des cartes */
+}
+
+.card {
+    background-color: var(--card-bg);
+    flex: 1 1 30%;
+    min-width: 280px;
+    max-width: 400px;
+    border-radius: 20px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    transition: transform 0.5s ease, box-shadow 0.5s ease, background-color 0.5s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    opacity: 0;
+    transform: translateY(40px) scale(0.95);
+    animation: fadeIn 0.8s forwards;
+}
+
+.card:nth-child(1) { animation-delay: 0.2s; }
+.card:nth-child(2) { animation-delay: 0.4s; }
+.card:nth-child(3) { animation-delay: 0.6s; }
+
+.card:hover {
+    transform: scale(1.05) translateY(-10px);
+    background-color: var(--card-hover);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    z-index: 10;
+}
+
+.card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+.card-content {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.card h3 {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+}
+
+.card p {
+    font-size: 1rem;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.card button {
+    padding: 12px 25px;
+    border: none;
+    border-radius: 10px;
+    background-color: var(--button-bg);
+    color: var(--button-text);
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.card button:hover {
+    background-color: var(--button-hover);
+    transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Mobile */
+@media (max-width: 1024px) {
+    .gallery {
+        flex-direction: column;
+        gap: 20px;
+        padding: 10px;
+    }
+    .card {
+        max-width: 90%;
+        margin: 0 auto;
+    }
+}
+</style>
+</head>
+<body data-theme="light">
+
+<button class="theme-toggle">Changer le thème</button>
+
+<div class="gallery">
+    <div class="card">
+        <img src="https://picsum.photos/id/1011/400/220" alt="Produit 1">
+        <div class="card-content">
+            <h3>Produit 1</h3>
+            <p>Description du produit 1, stylée et centrée.</p>
+            <button>Acheter</button>
+        </div>
+    </div>
+    <div class="card">
+        <img src="https://picsum.photos/id/1015/400/220" alt="Produit 2">
+        <div class="card-content">
+            <h3>Produit 2</h3>
+            <p>Description du produit 2, stylée et centrée.</p>
+            <button>Acheter</button>
+        </div>
+    </div>
+    <div class="card">
+        <img src="https://picsum.photos/id/1021/400/220" alt="Produit 3">
+        <div class="card-content">
+            <h3>Produit 3</h3>
+            <p>Description du produit 3, stylée et centrée.</p>
+            <button>Acheter</button>
+        </div>
+    </div>
+</div>
+
+<script>
+const toggleBtn = document.querySelector('.theme-toggle');
+const body = document.body;
+
+toggleBtn.addEventListener('click', () => {
+    body.setAttribute('data-theme', body.getAttribute('data-theme') === 'light' ? 'dark' : 'light');
+});
+
+// Animation d'apparition
+const cards = document.querySelectorAll('.card');
+window.addEventListener('load', () => {
+    cards.forEach(card => {
+        card.style.opacity = '1';
+        card.style.transform = 'translateY(0) scale(1)';
+    });
+});
+</script>
+
+</body>
+</html>
